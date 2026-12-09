@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Reservations - Travlr Getaways</title>
+  <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+
+<body>
+  <div id="background">
+    <div id="page">
+      {{> header}}
+      <div id="contents">
+        <div class="box">
+          <div>
+            <div class="body">
+              <h1>Reservations</h1>
+              <p>Hello {{currentUser.name}}. Your itinerary and reservation details are listed below.</p>
+              {{#if message}}<p role="status">{{message}}</p>{{/if}}
+              <p><a href="/travel.html">Browse more trips</a></p>
+              <ul id="sites">
+                {{#each reservations}}
+                <li>
+                  <h2>{{this.tripName}}</h2>
+                  <p>Trip code: {{this.tripCode}} · Start date: {{formatDate this.start}} · Travelers:
+                    {{this.travelers}}</p>
+                  <p>Price per person: ${{this.perPerson}} · Total: ${{this.total}} · Status: {{this.status}}</p>
+
+                  {{#if (eq this.status 'Booked')}}
+                  <form action="/reservations/{{this._id}}/edit" method="post">
+                    <label for="travelers-{{this._id}}">Number of Travelers:</label>
+
+                    <input type="number" id="travelers-{{this._id}}" name="travelers" value="{{this.travelers}}" min="1"
+                      max="20" required>
+
+                    <button type="submit">Update Reservation</button>
+
+                  </form>
+
+                  <form action="/reservations/{{this._id}}/cancel" method="post">
+                    <button type="submit">Cancel Reservation</button>
+                  </form>
+
+                  {{/if}}
+
+                </li>
+                {{else}}
+                <li>You do not have any reservations yet. Browse our trips to start planning your getaway.</li>
+                {{/each}}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>{{> footer}}
+  </div>
+</body>
+
+</html>
