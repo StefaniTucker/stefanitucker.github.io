@@ -3,6 +3,7 @@
 
 ### Travlr Getaways: Customer Reservation Modification
 
+
 ### Artifact Overview
 
 The artifact selected for my CS 499 Computer Science Capstone is Travlr Getaways, a full-stack travel booking application originally developed during my earlier full-stack development coursework. The application allows customers to browse travel packages, create accounts, make reservations, and manage their bookings. It also includes administrative functionality for managing application information.
