@@ -1,7 +1,7 @@
 
 # Enhancement One: Software Engineering and Design
 
-## Travlr Getaways: Customer Reservation Modification
+### Travlr Getaways: Customer Reservation Modification
 
 ### Artifact Overview
 
