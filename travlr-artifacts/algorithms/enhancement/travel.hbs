@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Travel - Travlr Getaways</title>
+  <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+
+<body>
+  <div id="background">
+    <div id="page">
+      {{> header}}
+      <div id="contents">
+        <div class="box">
+          <div>
+            <div class="body">
+              <h1>Travel</h1>
+              <p>Explore our travel packages and choose a destination for your next getaway.</p>
+              <p>
+                Browse by category:
+                {{#each categories}}
+                <a href="/travel.html?category={{this.name}}">{{this.name}} ({{this.count}})</a>{{#unless @last}} |
+                {{/unless}}
+                {{/each}}
+                | <a href="/travel.html">All Trips</a>
+              </p>
+              <form action="/travel.html" method="get">
+                {{#if category}}<input type="hidden" name="category" value="{{category}}">{{/if}}
+                <label for="q">Search travel:</label>
+                <input id="q" name="q" type="search" value="{{query}}" placeholder="Destination or resort">
+                <label for="maxPrice">Maximum price per person:</label>
+                <input id="maxPrice" name="maxPrice" type="number" min="0" step="1" value="{{maxPrice}}"
+                  placeholder="Any price">
+                <button type="submit">Search</button>
+                <a href="/travel.html">Clear</a>
+              </form>
+
+              <!-- Trip recommendation form -->
+              <h2>Find a Recommended Trip</h2>
+              <p>Enter your preferences and let us help you find a trip.</p>
+
+              <form action="/travel.html" method="get">
+                <input type="hidden" name="recommend" value="1">
+
+                <!-- Customer selects their preferred type of trip -->
+                <label for="preferredCategory">Preferred Category:</label>
+                <select id="preferredCategory" name="preferredCategory" required>
+                  <option value="">Choose a category</option>
+                  <option value="Beaches">Beaches</option>
+                  <option value="Cruises">Cruises</option>
+                  <option value="Mountains">Mountains</option>
+                </select>
+
+                <!-- Sets the customer's maximum price per traveler -->
+                <label for="maxBudget">Maximum Budget Per Person:</label>
+                <input id="maxBudget" name="maxBudget" type="number" min="1" step="0.01" placeholder="Example: 1500"
+                  required>
+
+                <label for="preferredDate">Preferred Travel Date:</label>
+                <input id="preferredDate" name="preferredDate" type="date" required>
+
+                <button type="submit">Find Recommended Trips</button>
+              </form>
+
+              {{#if category}}<p>Selected category: {{category}}</p>{{/if}}
+              {{#if message}}<p role="status">{{message}}</p>{{/if}}
+
+              {{#if recommendationMode}}
+              <h2>Recommended Trips for You</h2>
+              <p>Trips are ranked using your category, budget, and preferred travel date. Higher scores indicate a
+                closer match.</p>
+              {{/if}}
+
+              <ul id="sites">
+
+                {{#each trips}}
+                <li>
+                  <a href="/travel.html"><img src="/images/{{this.image}}" alt="{{this.name}}"></a>
+                  <h2><a href="/travel.html">{{this.name}}</a></h2>
+                  {{#if @root.recommendationMode}}
+                  <p><strong>Recommendation Score: {{this.recommendationScore}} / 100</strong></p>
+                  {{/if}}
+                  <p>{{this.description}}</p>
+                  <p>{{this.length}} · Starts {{formatDate this.start}} · {{this.resort}} · ${{this.perPerson}} per
+                    person</p>
+                  <p>Trip code: {{this.code}}{{#if this.category}} · Category: {{this.category}}{{/if}}</p>
+                  {{#if @root.currentUser}}
+                  <form action="/reservations" method="post">
+                    <input type="hidden" name="tripCode" value="{{this.code}}">
+                    <label for="travelers-{{this.code}}">Travelers:</label>
+                    <input id="travelers-{{this.code}}" name="travelers" type="number" min="1" max="20" value="1"
+                      required>
+                    <button type="submit">Reserve Trip</button>
+                  </form>
+                  {{else}}
+                  <p><a href="/login?returnTo=%2Ftravel.html">Log in to reserve this trip</a></p>
+                  {{/if}}
+                </li>
+                {{else}}
+                <li>No travel packages are currently available.</li>
+                {{/each}}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{> footer}}
+  </div>
+</body>
+
+</html>
