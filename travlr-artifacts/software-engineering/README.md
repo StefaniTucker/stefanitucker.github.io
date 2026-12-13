@@ -12,7 +12,7 @@ The customer-facing portion of Travlr uses JavaScript, Node.js, Express, Handleb
 
 I completed this enhancement as the first category of my CS 499 Capstone in Software Engineering and Design.
 
-### Original Functionality and Identified Limitation
+### Original Functionality
 
 Before this enhancement, customers could view their reservations and cancel bookings, but they could not change the number of travelers after making a reservation.
 
@@ -20,7 +20,7 @@ This was a limitation because a customer's plans might change after a booking wa
 
 **Original Source Files:** [View Original Software Engineering Files](./original/)
 
-### Enhancement Implemented
+### The Enhancement
 
 I enhanced Travlr by adding the ability for customers to modify the number of travelers on an existing reservation.
 
