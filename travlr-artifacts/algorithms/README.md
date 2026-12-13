@@ -11,7 +11,7 @@ The customer-facing application uses JavaScript, Node.js, Express, and Handlebar
 
 I completed this enhancement as the second category of my CS 499 Capstone, focusing on Algorithms and Data Structures.
 
-### Original Functionality and Identified Limitation
+### Original Functionality
 
 Before this enhancement, Travlr allowed customers to search for trips and filter results using information such as category, search terms, and maximum price. The application also sorted trips by their start dates.
 
@@ -19,7 +19,7 @@ Although these features allowed customers to narrow their search, the applicatio
 
 **Original Source Files:** [View Original Algorithms Files](./original/)
 
-### Enhancement
+### The Enhancement
 
 I enhanced Travlr by creating a trip recommendation feature that evaluates available travel packages and ranks them based on customer preferences.
 
