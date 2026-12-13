@@ -1,7 +1,7 @@
 
 # Enhancement Two: Algorithms and Data Structures
 
-## Travlr Getaways: Personalized Trip Recommendations
+### Travlr Getaways: Personalized Trip Recommendations
 
 ### Artifact Overview
 
