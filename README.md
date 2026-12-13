@@ -7,8 +7,6 @@
 
 Welcome to my Computer Science capstone ePortfolio. This portfolio showcases my technical development, problem-solving skills, and knowledge gained throughout my Computer Science program.
 
-My background in graphic design has shaped how I approach software development, with an appreciation for user experience, visual organization, and practical solutions.
-
 ## Portfolio Sections
 
 ### Professional Self-Assessment
