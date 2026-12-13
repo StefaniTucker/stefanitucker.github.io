@@ -1,4 +1,4 @@
-# Algorithms & Data Structures
+# Enhancement Two: Algorithms & Data Structures
 
 For my second enhancement, I worked on my Travlr Getaways project. Travlr is a travel website where customers can look through trips and make reservations. I wanted to improve the travel page by adding a feature that could recommend trips based on what the customer wants. Before this change, customers could browse the trips, but they didn't have a way to get recommendations based on their budget, preferred trip category, and travel date. I thought this would be a good improvement because it would make it easier for customers to find trips that fit what they are looking for.
 
