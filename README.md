@@ -1,9 +1,8 @@
 # Computer Science Capstone ePortfolio
 
-**Student:** Stefani Tucker  
-**Degree Program:** Bachelor of Science in Computer Science
+**Stefani Tucker**
 
-## Welcome
+## Hello
 
 Welcome to my Computer Science capstone ePortfolio. This portfolio showcases my technical development, problem-solving skills, and knowledge gained throughout my Computer Science program.
 
