@@ -1,7 +1,5 @@
 # Computer Science Capstone ePortfolio
 
-## Hello
-
 Welcome to my Computer Science capstone ePortfolio. My name is Stefani Tucker and this portfolio showcases my technical development, problem-solving skills, and knowledge gained throughout my Computer Science program.
 
 ## Portfolio Sections
